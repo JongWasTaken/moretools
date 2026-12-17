@@ -25,10 +25,9 @@
 	"mixins": [
       "moretools.mixins.json"
 	],
-	"accessWidener" : "moretools.accesswidener",
 	"depends": {
 		"fabricloader": ">=${loader_version}",
-		"minecraft": ["26.3", "26.3.1", "26.3.2", "26.3.3"],
+		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": ">=${fabric_version}"
 	}
