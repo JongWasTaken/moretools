@@ -1,9 +1,9 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.18-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
 	id 'maven-publish'
 }
 
-version = project.mod_version
+version = "${project.mod_version}+${project.minecraft_version}"
 group = project.maven_group
 
 base {
@@ -19,22 +19,9 @@ repositories {
 	maven { url 'https://repo.opencollab.dev/main/' }
 }
 
-loom {
-    //splitEnvironmentSourceSets()
-	accessWidenerPath = file("src/main/resources/moretools.accesswidener")
-	mods {
-		"moretools" {
-			sourceSet sourceSets.main
-			//sourceSet sourceSets.client
-		}
-	}
-
-}
-
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	//mappings "net.fabricmc:yarn:v2"
 	//include implementation("dev.smto:simpleconfig:2.4.3")
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
@@ -42,6 +29,8 @@ dependencies {
 	include(implementation("eu.pb4:polymer-blocks:${project.polymer_version}"))
 	include(implementation("eu.pb4:polymer-resource-pack:${project.polymer_version}"))
 	include(implementation("eu.pb4:polymer-autohost:${project.polymer_version}"))
+	localRuntime "eu.pb4:polymer-bundled:${project.polymer_version}"
+	localRuntime compileOnly("maven.modrinth:polyfactory:0.14.1+26.4")
 	compileOnly('org.geysermc.geyser:api:2.10.1-SNAPSHOT')
 }
 
